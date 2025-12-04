@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}All Products{% endblock %}
+
+{% block content %}
+<div class="container container-main" style="background: linear-gradient(135deg, #e0f7fa, #fce4ec); padding: 40px; border-radius: 20px; box-shadow: 0 15px 40px rgba(0,0,0,0.1);">
+    <h2 class="mb-4 text-center" style="color: #333;">All Products</h2>
+
+    <div class="mb-3 text-end">
+        <a href="/product/add/" class="btn" style="background: linear-gradient(90deg, #6fb1fc, #a0e9fd); color: #fff; border-radius: 50px; padding: 10px 25px; transition: transform 0.3s;">
+            Add Product
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle" style="border-radius: 15px; overflow: hidden; background: rgba(255,255,255,0.9);">
+            <thead style="background: linear-gradient(90deg, #ff6b6b, #f06595); color: #fff;">
+                <tr>
+                    <th>S.No</th>
+                    <th>Group</th>
+                    <th>Brand</th>
+                    <th>Size</th>
+                    <th>Purchase Price</th>
+                    <th>Min Price</th>
+                    <th>Sale Price</th>
+                    <th>Stock</th>
+                    <th>Stock Value</th>
+                    <th>Stock Profit</th>
+                    <th>Profit</th>
+                    <th>Edit</th>
+                    <th>Delete</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in products %}
+                <tr style="transition: all 0.3s;">
+                    <td>{{forloop.counter}}</td>
+                    <td>{{product.group}}</td>
+                    <td>{{product.brand}}</td>
+                    <td>{{product.size}}</td>
+                    <td>{{product.purcharse_price}}</td>
+                    <td>{{product.min_price}}</td>
+                    <td>{{product.sale_price}}</td>
+                    <td>{{product.stock}}</td>
+                    <td>{{product.stock_value}}</td>
+                    <td>{{product.stock_profit}}</td>
+                    <td>{{product.profit}}</td>
+                    <td>
+                        <a href="/product/edit/{{ product.product_id }}/" class="btn p-0" title="Edit">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#2854C5"><path d="M120-120v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm584-528 56-56-56-56-56 56 56 56Z"/></svg>
+                        </a>
+                    </td>
+                    <td>
+                        <form method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="product_id" value="{{product.product_id}}">
+                            <button style="border: none; background-color: transparent;" title="Delete">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#EA3323"><path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm80-160h80v-360h-80v360Zm160 0h80v-360h-80v360Z"/></svg>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    /* Row hover effect */
+    table tbody tr:hover {
+        background: rgba(111,177,252,0.1);
+        transform: translateY(-2px);
+    }
+
+    /* Buttons hover */
+    .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Responsive table */
+    .table-responsive {
+        overflow-x: auto;
+    }
+</style>
+{% endblock %}
